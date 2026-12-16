@@ -444,8 +444,8 @@ impl UtmpSession {
         // The 64-bit, corrected timeval can be opted into with defines but libc doesn't have a way
         // to do so yet.
         // LightDM (C) doesn't have this issue but lemurs (Rust) does. I also checked SDDM and GDM.
-        session.ut_tv.tv_sec = timeval.tv_sec as i32;
-        session.ut_tv.tv_usec = timeval.tv_usec as i32;
+        session.ut_tv.tv_sec = timeval.tv_sec as _;
+        session.ut_tv.tv_usec = timeval.tv_usec as _;
 
         // SAFETY:
         // * Rewinding the internal utmp file pos is safe and should be done per the manual.
